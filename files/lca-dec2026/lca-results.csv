@@ -1,0 +1,20 @@
+﻿design,geometry,AISI_steel,mesh_mm,load_N,peak_von_mises_MPa,max_displacement_mm,evidence_status
+A,16 mm solid,1045,2,2989.6,666,4.326,reported FEA
+B,16 mm eight holes,1045,5,2989.6,1311,6.793,reported FEA
+B,16 mm eight holes,1045,3,2989.6,1302,6.86,reported FEA
+B,16 mm eight holes,1045,2,2989.6,1357,6.879,reported FEA
+C,18 mm solid,1045,2,2989.6,540.3,3.083,reported FEA
+D,"reinforced, thickness unconfirmed",1045,,2989.6,326.8,,unmatched; mesh unconfirmed
+E,20 mm widened,1045,5,2989.6,278.2,1.853,reported FEA
+E,20 mm widened,1045,3,2989.6,316.4,1.856,reported FEA
+E,20 mm widened,1045,2,2989.6,365.6,1.858,reported FEA
+F,"20 mm revised outline, no fillets",1045,5,2989.6,249.6,,reported FEA
+F,"20 mm revised outline, no fillets",1045,3,2989.6,276.1,1.757,reported FEA
+G,20 mm filleted,1045,5,2989.6,236.2,1.746,reported FEA
+G,20 mm filleted,1045,2,2989.6,319.2,1.75,reported FEA
+H,24 mm solid filleted,1045,2,2989.6,230.8,1.035,reported FEA
+H,24 mm solid filleted,1045,2,5979.2,461.6,2.07,linear-elastic projection only
+I,24 mm selective relief,1045,,5979.2,612.6,2.361,reported bump FEA; mesh unconfirmed; exceeds yield
+I,24 mm selective relief,4340,,5979.2,609,2.358,reported bump FEA; mesh unconfirmed
+I,24 mm selective relief,1045,,2989.6,306.3,1.1805,linear-elastic projection only
+I,24 mm selective relief,4340,,2989.6,304.5,1.179,linear-elastic projection only
