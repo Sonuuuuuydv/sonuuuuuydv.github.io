@@ -55,76 +55,150 @@ window.PORTFOLIO = {
   /* Engineering analysis projects. Each phase: done before "current", in progress at "current". */
   analyses: [
     {
-      id: "ev-cooling",
-      title: "EV Battery Liquid Cooling",
-      course: "Heat Transfer",
-      dates: "Fall 2026",
-      status: "in-progress",
-      award: "CFD runs complete",
-      summary: "For my Heat Transfer course project, I developed a liquid-cooled module for 46 cylindrical lithium-ion cells, starting with a 5 W/cell heat-load assumption and a hand-calculated coolant-flow requirement. I built the module and six-channel cold plate in CAD, prepared the solid and fluid regions, then ran steady-state conjugate heat-transfer simulations in ANSYS Fluent at 1, 2 and 3 L/min. Higher flow reduced the coolant outlet temperature, but peak cell temperatures remained close to 61°C. The simulations and visualizations are done; refining convergence and the thermal path is the next engineering challenge.",
-      stats: [
-        { value: "46", unit: "cells", label: "2170 lithium-ion module" },
-        { value: "230", unit: "W", label: "Assumed total heat load" },
-        { value: "3", unit: "cases", label: "1, 2 and 3 L/min" },
-        { value: "61.5", unit: "°C", label: "Peak simulated cell temperature at 2 L/min" }
+      "id": "ev-cooling",
+      "title": "EV Battery Liquid Cooling",
+      "course": "Thermal Design · CFD",
+      "dates": "Fall 2026",
+      "status": "in-progress",
+      "award": "3 flow-rate simulations",
+      "summary": "Designed a liquid-cooled 46-cell lithium-ion module and a six-channel aluminium cold plate. Developed the SolidWorks assembly and ran conjugate heat-transfer simulations in ANSYS Fluent at 1, 2 and 3 L/min under an assumed 230 W heat load. Peak cell temperatures remained near 61°C across all cases, indicating the need to improve the thermal path rather than simply increase coolant flow.",
+      "stats": [
+        {
+          "value": "46",
+          "unit": "cells",
+          "label": "2170 lithium-ion module"
+        },
+        {
+          "value": "230",
+          "unit": "W",
+          "label": "Assumed total heat load"
+        },
+        {
+          "value": "3",
+          "unit": "cases",
+          "label": "1, 2 and 3 L/min"
+        },
+        {
+          "value": "61.5",
+          "unit": "°C",
+          "label": "Peak simulated cell temperature at 2 L/min"
+        }
       ],
-      specs: [
-        ["My role", "CAD design, thermal calculations, CFD setup, analysis and visualization"],
-        ["Cold plate", "220 × 175 × 8 mm, 6061-T6 aluminium"],
-        ["Channels", "6 parallel, 6 × 6 mm"],
-        ["Thermal input", "5 W per cell · 25°C coolant inlet"],
-        ["Solver", "Steady-state Fluent CHT · 1000 iterations/case"],
-        ["Tools", "SolidWorks, ANSYS Fluent, CFD-Post, hand calculations"]
+      "specs": [
+        [
+          "Heat load",
+          "Q = 46 × 5 W = 230 W"
+        ],
+        [
+          "Thermal balance",
+          "Q = ṁcpΔT; coolant inlet 25°C"
+        ],
+        [
+          "Cold plate",
+          "220 × 175 × 8 mm; 6061-T6 aluminium; six 6 × 6 mm channels"
+        ],
+        [
+          "Design target",
+          "Peak cell temperature ≤ 40°C; not yet achieved"
+        ],
+        [
+          "Tools",
+          "SolidWorks · ANSYS Fluent · CFD-Post"
+        ]
       ],
-      current: 7,
-      phases: [
-        "Calculate heat load and size the initial coolant flow",
-        "Build the 2170 cell stack and assembly in CAD",
-        "Design the six-channel aluminium cold plate",
-        "Set up coupled solid–fluid thermal interfaces in Fluent",
-        "Solve the 1, 2 and 3 L/min steady-state cases",
-        "Extract temperature contours, outlet averages and mass balance",
-        "Visualize the module and coolant motion in CFD-Post",
-        "Refine solver convergence and check mesh sensitivity",
-        "Finish the engineering report and design recommendations"
+      "current": 3,
+      "phases": [
+        "Thermal sizing and CAD assembly",
+        "Conjugate heat-transfer setup and three flow-rate simulations",
+        "Temperature and coolant-flow comparison",
+        "Mesh and convergence verification; thermal-path refinement"
       ],
-      results: [
-        { flow: "1 L/min", outlet: "28.85°C", maxCell: "61.26°C", rise: "3.85°C" },
-        { flow: "2 L/min", outlet: "26.92°C", maxCell: "61.50°C", rise: "1.92°C", baseline: true },
-        { flow: "3 L/min", outlet: "26.27°C", maxCell: "60.97°C", rise: "1.27°C" }
+      "results": [
+        {
+          "flow": "1 L/min",
+          "outlet": "28.85°C",
+          "maxCell": "61.26°C",
+          "rise": "3.85°C"
+        },
+        {
+          "flow": "2 L/min",
+          "outlet": "26.92°C",
+          "maxCell": "61.50°C",
+          "rise": "1.92°C",
+          "baseline": true
+        },
+        {
+          "flow": "3 L/min",
+          "outlet": "26.27°C",
+          "maxCell": "60.97°C",
+          "rise": "1.27°C"
+        }
       ],
-      resultsNote: "All three cases use a 25°C coolant inlet and an assumed 230 W module heat load. Outlet values are mass-weighted temperature averages; peak cell temperatures are volume maxima. The 2 L/min case is the proposed operating point.",
-      limitations: "These are preliminary single-mesh results. Energy and velocity residuals fell, but continuity levelled off around 10⁻²; the flow-rate differences in peak cell temperature are small and not strictly monotonic. Treat the values as a design study, not a validated battery operating limit.",
-      gallery: [
-        { src: "img/ev-cad-assembly.jpg", caption: "Battery module and cold-plate assembly created in CAD before meshing." },
-        { src: "img/ev-solidworks-module.png", caption: "SolidWorks assembly development: 46 cylindrical cells positioned above the liquid-cooled base plate." },
-        { src: "img/ev-temperature-contour.jpg", caption: "ANSYS Fluent temperature contours across the 46-cell module after the steady-state solve." },
-        { src: "img/ev-residuals.jpg", caption: "Residual history over approximately 1000 iterations; continuity remained above the tighter convergence target." },
-        { src: "img/ev-cfdpost-flow.jpg", caption: "CFD-Post visualization of the modeled module and coolant-flow result." }
+      "resultsNote": "25°C coolant inlet; 230 W assumed heat load. Outlet temperatures are mass-weighted averages; peak cell temperatures are volume maxima.",
+      "limitations": "Preliminary single-mesh results; continuity residual near 10⁻². The 40°C target remains unmet.",
+      "gallery": [
+        {
+          "src": "img/ev-solidworks-module.png",
+          "caption": "SolidWorks assembly development: 46 cylindrical cells positioned above the liquid-cooled base plate."
+        },
+        {
+          "src": "img/ev-temperature-contour.jpg",
+          "caption": "ANSYS Fluent temperature contours across the 46-cell module after the steady-state solve."
+        },
+        {
+          "src": "img/ev-cfdpost-flow.jpg",
+          "caption": "CFD-Post visualization of the modeled module and coolant-flow result."
+        }
       ],
-      video: {
-        src: "img/ev-coolant-animation.mp4",
-        poster: "img/ev-animation-poster.jpg",
-        caption: "CFD-Post coolant-motion visualization over a steady-state temperature field (3 L/min). The moving display illustrates flow; it does not simulate transient heating."
+      "video": {
+        "src": "img/ev-coolant-animation.mp4",
+        "poster": "img/ev-animation-poster.jpg",
+        "caption": "CFD-Post coolant-motion visualization over a steady-state temperature field (3 L/min). The moving display illustrates flow; it does not simulate transient heating."
       },
-      downloadsIntro: "Selected source files from my engineering work on the course project. The CAD assembly is available as an editable SolidWorks package or an exchange-format STEP file; the Fluent ZIPs contain matching case and data files and require compatible ANSYS software. Solver results are preliminary, and the handbook documents the initial design methodology rather than final validated results.",
-      downloads: [
-        { label: "CAD & thermal-design handbook", href: "files/Group11_CAD_Thermal_Modeling_Handbook.pdf", size: "PDF · 2.4 MB" },
-        { label: "SolidWorks CAD source", href: "files/EV_Battery_SolidWorks_CAD.zip", size: "1.1 MB" },
-        { label: "Download STEP assembly", href: "files/EV_Battery_Module.step", size: "312 KB" },
-        { label: "Fluent 2 L/min · baseline", href: "files/EV_Battery_Fluent_2Lmin.zip", size: "15 MB" },
-        { label: "Fluent 1 L/min · case/data", href: "files/EV_Battery_Fluent_1Lmin.zip", size: "15 MB", minor: true },
-        { label: "Fluent 3 L/min · case/data", href: "files/EV_Battery_Fluent_3Lmin.zip", size: "15 MB", minor: true }
+      "downloadsIntro": "Editable CAD, STEP geometry, thermal-design methodology and ANSYS Fluent case/data files.",
+      "downloads": [
+        {
+          "label": "CAD & thermal-design handbook",
+          "href": "files/Group11_CAD_Thermal_Modeling_Handbook.pdf",
+          "size": "PDF · 2.4 MB"
+        },
+        {
+          "label": "SolidWorks CAD source",
+          "href": "files/EV_Battery_SolidWorks_CAD.zip",
+          "size": "1.1 MB"
+        },
+        {
+          "label": "Download STEP assembly",
+          "href": "files/EV_Battery_Module.step",
+          "size": "312 KB"
+        },
+        {
+          "label": "Fluent 2 L/min · baseline",
+          "href": "files/EV_Battery_Fluent_2Lmin.zip",
+          "size": "15 MB"
+        },
+        {
+          "label": "Fluent 1 L/min · case/data",
+          "href": "files/EV_Battery_Fluent_1Lmin.zip",
+          "size": "15 MB",
+          "minor": true
+        },
+        {
+          "label": "Fluent 3 L/min · case/data",
+          "href": "files/EV_Battery_Fluent_3Lmin.zip",
+          "size": "15 MB",
+          "minor": true
+        }
       ]
     },
     {
       "id": "control-arm",
       "title": "Lower Control Arm Design & Analysis",
-      "course": "Machine Design",
+      "course": "Structural Design · FEA",
       "dates": "Fall 2026",
       "status": "in-progress",
-      "award": "9 design iterations · assembly built",
-      "summary": "I wanted to see how far I could reduce the weight of a BMW E30-inspired lower control arm without sacrificing strength or fatigue resistance. I started from a 16 mm solid web, tested eight holes, then reinforced the load path, revised the outline and added fillets across nine geometry iterations. The first lightweight design saved about 10.5% estimated mass but more than doubled peak stress, so I changed direction. At the same reported 2 mm mesh and normal-ride screening force, my 24 mm solid filleted reference (H) lowered peak stress from 666 to 230.8 MPa and displacement from 4.326 to 1.035 mm. I then tested a 24 mm relief design (I) under a separate bump load, comparing AISI 1045 and 4340. The stronger alloy improved yield margin with almost unchanged displacement. I also built the complete load-bearing assembly, checked bore fits and corrected duplicate and misaligned components. My main goal is fatigue resistance at one million cycles, not just a low static stress. The preliminary Goodman check still falls short; realistic joint contacts, signed local stress, mesh convergence and S–N data are my next steps.",
+      "award": "9 design iterations",
+      "summary": "Designed a BMW E30-inspired lower control arm assembly and evaluated nine web geometries in SolidWorks SimulationXpress. The 24 mm filleted reference reduced peak normal-ride stress by 65.3% and displacement by 76.1% relative to the original 16 mm design. Compared AISI 1045 and 4340 under representative bump loading. Full-assembly contact and fatigue validation remain in progress.",
       "stats": [
         {
           "value": "65.3",
@@ -149,128 +223,48 @@ window.PORTFOLIO = {
       ],
       "specs": [
         [
-          "My role",
-          "Parametric CAD, assembly, structural FEA, design iterations, hand calculations and material screening"
-        ],
-        [
-          "Design scope",
-          "BMW E30-inspired front lower control arm; academic concept, not an OEM replica"
-        ],
-        [
           "Representative loads",
-          "Fr = mgβ/2 = 2,989.6 N; Fb = 2Fr = 5,979.2 N. Assumed tire-equivalent screening loads, not verified joint reactions."
+          "Ride: mgβ/2 = 2.99 kN; bump: 5.98 kN. Assumed screening loads."
         ],
         [
-          "Bending approach",
-          "I = bt³/12; σb = Mc/I. Increasing thickness raises section inertia and reduces bending stress."
+          "Bending",
+          "σ = Mc/I; I = bt³/12 for a rectangular section."
         ],
         [
-          "Matched 2 mm ride results",
-          "A 666 → B 1,357 → C 540.3 → E 365.6 → G 319.2 → H 230.8 MPa. D and F excluded from matched comparison."
+          "Best ride result",
+          "230.8 MPa · 1.035 mm · yield safety factor 2.30 (AISI 1045)."
         ],
         [
-          "Design H improvement",
-          "65.3% lower peak stress; 76.1% lower displacement vs A. Final mass reduction not verified."
+          "Material comparison",
+          "Bump yield safety factor: 0.87 (1045) vs 1.17 (4340), below target 2."
         ],
         [
-          "Mesh sensitivity",
-          "G: 5→2 mm peak stress changed 26.0%, displacement 0.23%. Hotspot convergence is still open."
-        ],
-        [
-          "Bump material comparison (I)",
-          "1045: 612.6 MPa, 2.361 mm; 4340: 609.0 MPa, 2.358 mm."
-        ],
-        [
-          "Yield check",
-          "ny = Sy/σvM; I bump FoS 0.865 (1045) vs 1.166 (4340). Both below target 2."
-        ],
-        [
-          "Fatigue approach",
-          "σm = (σmax+σmin)/2; σa = (σmax−σmin)/2; nf = 1/(σa/Se+σm/Sut). H proxy nf ≈ 0.72 vs target 1.5; not validated fatigue life."
-        ],
-        [
-          "Life prediction plan",
-          "Goodman mean-stress correction and Sf = aNᵇ; compare predicted N with 10⁶ cycles after signed-stress and S–N verification."
-        ],
-        [
-          "Assembly scope",
-          "Ball studs, housings, spherical liners, rear bushing and carrier hardware; dust boots omitted. Native assembly reported clear; STEP still needs overlap reconciliation."
+          "Fatigue criterion",
+          "Modified Goodman: 1/n = σa/Se + σm/Sut. Target n ≥ 1.5 at 10⁶ cycles; not yet validated."
         ],
         [
           "Tools",
-          "SolidWorks, SimulationXpress, hand calculations; Excel-ready result data. Assembly FEA and buckling pending."
+          "SolidWorks · SimulationXpress · hand calculations"
         ]
       ],
-      "current": 5,
+      "current": 3,
       "phases": [
-        "Define representative ride/bump loads and design targets",
-        "Build baseline web and evaluate initial lightweight design",
-        "Iterate geometry and run isolated-web static FEA",
-        "Compare AISI 1045 and 4340 in bump loading",
-        "Model load-bearing assembly and resolve major CAD fit issues",
-        "Reconcile STEP overlaps, establish joint contacts and verify local mesh convergence",
-        "Complete Goodman and S–N fatigue validation",
-        "Evaluate buckling, final mass and cost"
+        "Parametric CAD and baseline load model",
+        "Nine geometry iterations and static web FEA",
+        "Material screening and assembly development",
+        "Assembly contact, mesh convergence and fatigue validation"
       ],
       "gallery": [
         {
-          "src": "img/lca-dec2026/assembly-step.png",
-          "caption": "Actual CAD render of my submitted STEP assembly: ball studs, housings, liners, web and rear bushing. Export still requires contact/interference verification."
-        },
-        {
           "src": "img/lca-dec2026/H-ride-stress.webp",
-          "caption": "Design H: 24 mm solid filleted web, normal ride; peak von Mises stress 230.8 MPa."
+          "caption": "SolidWorks FEA · 2.99 kN normal-ride load · peak von Mises stress 230.8 MPa."
         },
         {
           "src": "img/lca-dec2026/H-ride-displacement.webp",
-          "caption": "Design H: normal-ride maximum resultant displacement 1.035 mm."
-        },
-        {
-          "src": "img/lca-dec2026/A-ride-stress.webp",
-          "caption": "Design A: original 16 mm solid web, normal-ride stress screening."
-        },
-        {
-          "src": "img/lca-dec2026/A-ride-displacement.webp",
-          "caption": "Design A: 4.326 mm maximum displacement."
-        },
-        {
-          "src": "img/lca-dec2026/B-ride-stress.webp",
-          "caption": "Design B: eight-hole lightweight web; 1,357 MPa peak stress. Above yield, so the elastic result is a rejection indicator."
-        },
-        {
-          "src": "img/lca-dec2026/B-ride-displacement.webp",
-          "caption": "Design B: displacement plot from the eight-hole design study."
-        },
-        {
-          "src": "img/lca-dec2026/C-ride-stress.webp",
-          "caption": "Design C: 18 mm solid web; peak stress 540.3 MPa."
-        },
-        {
-          "src": "img/lca-dec2026/E-ride-stress.webp",
-          "caption": "Design E: widened 20 mm web; 365.6 MPa at 2 mm mesh."
-        },
-        {
-          "src": "img/lca-dec2026/G-ride-stress.webp",
-          "caption": "Design G: 20 mm filleted web; 319.2 MPa at 2 mm mesh."
-        },
-        {
-          "src": "img/lca-dec2026/I-1045-bump-stress.webp",
-          "caption": "Design I, 24 mm relief geometry: AISI 1045, single 5,979.2 N bump force, 612.6 MPa."
-        },
-        {
-          "src": "img/lca-dec2026/I-1045-bump-displacement.webp",
-          "caption": "Design I, AISI 1045: 2.361 mm maximum bump displacement."
-        },
-        {
-          "src": "img/lca-dec2026/I-4340-bump-stress.webp",
-          "caption": "Design I, AISI 4340: 609.0 MPa peak bump stress; library yield strength 710 MPa."
-        },
-        {
-          "src": "img/lca-dec2026/I-4340-bump-displacement.webp",
-          "caption": "Design I, AISI 4340: 2.358 mm maximum bump displacement."
+          "caption": "SolidWorks FEA · maximum resultant displacement 1.035 mm under normal-ride loading."
         }
       ],
-      "downloadsIntro": "Native source models, the actual STEP export, unmodified simulation screenshots and numerical data from my design study. These are academic concept files; contact validation, fatigue life, mass and buckling checks are still in progress. The STEP export needs overlap reconciliation.",
+      "downloadsIntro": "Native SolidWorks models, STEP assembly, original simulation plots and Excel-ready design data. Assembly-level validation is pending.",
       "downloads": [
         {
           "label": "Complete native SolidWorks assembly + parts",
