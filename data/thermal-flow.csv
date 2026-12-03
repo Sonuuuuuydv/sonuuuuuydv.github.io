@@ -1,0 +1,4 @@
+flow_L_min,outlet_C,coolant_rise_C,peak_cell_C,status
+1,28.85,3.85,61.26,reported preliminary CFD
+2,26.92,1.92,61.5,reported preliminary CFD
+3,26.27,1.27,60.97,reported preliminary CFD

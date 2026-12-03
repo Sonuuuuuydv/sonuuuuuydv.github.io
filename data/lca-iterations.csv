@@ -1,0 +1,12 @@
+design,geometry,mesh_mm,load_N,peak_von_mises_MPa,max_displacement_mm,status
+A,16 mm solid,2,2989.6,666,4.326,reported static FEA
+B,"16 mm, eight holes",2,2989.6,1357,6.879,reported static FEA
+C,18 mm solid,2,2989.6,540.3,3.083,reported static FEA
+E,20 mm widened,2,2989.6,365.6,1.858,reported static FEA
+G,20 mm filleted,2,2989.6,319.2,1.75,reported static FEA
+H,24 mm solid filleted,2,2989.6,230.8,1.035,reported static FEA
+D,reinforced; mesh/thickness unrecorded,,2989.6,326.8,,unmatched reported run
+F,20 mm revised outline no fillets,5,2989.6,249.6,,unmatched reported run
+F,20 mm revised outline no fillets,3,2989.6,276.1,1.757,unmatched reported run
+I,"24 mm material relief, AISI 1045",unconfirmed,5979.2,612.6,2.361,reported bump FEA
+I,"24 mm material relief, AISI 4340",unconfirmed,5979.2,609,2.358,reported bump FEA
